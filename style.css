@@ -1,0 +1,396 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    --nav-bg: rgba(255, 255, 255, 0.98);
+    --card-bg: #ffffff;
+    --input-bg: #f1f2f6;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #0072ff;
+    --danger: #ff4757;
+}
+
+body.dark-theme {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --nav-bg: rgba(15, 23, 42, 0.98);
+    --card-bg: #1e293b;
+    --input-bg: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --danger: #ff4757;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- CAPÇALERA --- */
+.navbar {
+    background: var(--nav-bg);
+    padding: 12px 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.logo h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.7rem;
+    color: var(--accent);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    padding: 8px 16px;
+    border-radius: 25px;
+    flex: 1;
+    max-width: 400px;
+    min-width: 180px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-main);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn {
+    border: none;
+    background: var(--input-bg);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.action-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.categories {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 1600px;
+    margin: 12px auto 0 auto;
+}
+
+.cat-btn {
+    border: none;
+    background: var(--input-bg);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--text-main);
+    font-family: inherit;
+}
+
+.cat-btn:hover, .cat-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.cat-btn.fav-tab.active {
+    background: var(--danger);
+}
+
+/* --- PORTADA (index.html) --- */
+.container {
+    max-width: 1600px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+.stats-bar {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+.loader {
+    text-align: center;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 60px;
+}
+
+/* Graella perfecta i simètrica sense salts */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.game-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    z-index: 5;
+}
+
+.game-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Botó Favorits */
+.fav-card-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 6;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+}
+
+.game-card:hover .game-overlay {
+    opacity: 1;
+}
+
+.game-title {
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.game-cat-tag {
+    color: #38bdf8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+/* --- PÀGINA DEL JOC (game.html) --- */
+.poki-layout {
+    max-width: 1650px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.side-games {
+    width: 210px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.side-games .game-card {
+    border-radius: 12px;
+}
+
+.side-games .game-overlay {
+    padding: 6px;
+}
+
+.side-games .game-title {
+    font-size: 0.72rem;
+}
+
+.side-games .game-cat-tag {
+    display: none;
+}
+
+.main-stage {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.game-player-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.game-player-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.game-bar {
+    background: var(--nav-bg);
+    padding: 14px 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.game-bar-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.game-bar-info img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #000;
+}
+
+.game-bar-info h2 {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+    color: var(--text-main);
+}
+
+.game-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.game-bar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.game-description-box {
+    background: var(--nav-bg);
+    padding: 18px 22px;
+    border-radius: 16px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.game-description-box h3 {
+    color: var(--text-main);
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+}
+
+.more-games-title {
+    color: white;
+    font-size: 1.35rem;
+    margin-top: 10px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1200px) {
+    .side-games {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 12px;
+    }
+    .nav-top {
+        justify-content: center;
+    }
+}
